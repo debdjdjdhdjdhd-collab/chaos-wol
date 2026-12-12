@@ -48,7 +48,7 @@ public class WolfExecutioner implements ModInitializer {
                 wolf.setTarget(victim);
                 wolf.addStatusEffect(new StatusEffectInstance(StatusEffects.STRENGTH, 200, 6));
                 wolf.addStatusEffect(new StatusEffectInstance(StatusEffects.SPEED, 200, 3));
-                sw.playSound(null, wolf.getBlockPos(), SoundEvents.ENTITY_WOLF_GROWL, SoundCategory.NEUTRAL, 2f, 0.7f);
+                sw.playSound(null, wolf.getBlockPos(), SoundEvents.ENTITY_RAVAGER_ROAR, SoundCategory.NEUTRAL, 1f, 1.5f);
             }
             player.sendMessage(Text.literal("§c🐺 WOLF ATTACK!"), true);
             return ActionResult.PASS;
@@ -62,7 +62,7 @@ public class WolfExecutioner implements ModInitializer {
 
             sw.spawnParticles(ParticleTypes.CRIT, entity.getX(), entity.getY() + 1, entity.getZ(), 40, 0.4, 0.5, 0.4, 0.3);
             sw.spawnParticles(ParticleTypes.DAMAGE_INDICATOR, entity.getX(), entity.getY() + 1, entity.getZ(), 15, 0.4, 0.5, 0.4, 0.1);
-            sw.playSound(null, entity.getBlockPos(), SoundEvents.ENTITY_WOLF_GROWL, SoundCategory.NEUTRAL, 2f, 0.5f);
+            sw.playSound(null, entity.getBlockPos(), SoundEvents.ENTITY_RAVAGER_ROAR, SoundCategory.NEUTRAL, 1f, 1.2f);
             entity.dropStack(sw, headFor(entity));
         });
     }
