@@ -11,8 +11,8 @@ dependencies {
 // Flat layout: saari files repo ke root mein
 sourceSets {
     main {
-        java { srcDirs = ['.']; include 'WolfExecutioner.java' }
-        resources { srcDirs = ['.']; include 'fabric.mod.json' }
+        java { srcDirs = ['.']; include 'WolfExecutioner.java', 'LivingEntityRendererMixin.java' }
+        resources { srcDirs = ['.']; include 'fabric.mod.json', 'chaoswolf.mixins.json' }
     }
 }
 tasks.withType(JavaCompile).configureEach { it.options.release = 21 }
