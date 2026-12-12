@@ -11,8 +11,15 @@ jobs:
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: 8.14.3
-      - run: gradle build
+          gradle-version: 9.2.0
+      - name: Build with retry
+        run: |
+          for i in 1 2 3; do
+            gradle build && exit 0
+            echo "Attempt $i failed, waiting 60s..."
+            sleep 60
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
         with:
           name: chaos-wolf-jar
